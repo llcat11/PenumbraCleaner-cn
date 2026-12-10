@@ -1,7 +1,7 @@
 [
   {
-    "Author": "rico",
-    "Name": "Those Damn Mods",
+    "Author": "rico（llcat11 汉化）",
+    "Name": "Those Damn Mods（汉化）",
     "InternalName": "ThoseDamnMods",
     "AssemblyVersion": "0.3.0.0",
     "TestingAssemblyVersion": "0.3.0.0",
@@ -22,7 +22,7 @@
     ],
     "LoadPriority": 0,
     "AcceptsFeedback": false,
-    "Changelog": "Backups now record which collections each mod was switched on in, and a restore can switch it back on there. Deleting is presented as two named steps with live progress, and the ranked \"safe to delete\" list can hand its whole selection to the tab that acts on it. Penumbra's two undocumented API behaviours now settle themselves after the first scan instead of needing a command. Fixed two bugs that made explainer text overlap itself.",
+    "Changelog": "备份现在会记录每个模组在哪些收藏集中启用，恢复时可以重新启用。删除改为两个明确命名的步骤并显示实时进度，排序后的“可安全删除”列表可以把整个选择交给执行标签页。Penumbra 两个未公开的 API 行为现在会在首次扫描后自动确认，无需命令。修复了两处说明文字重叠的问题。",
     "RepoUrl": "https://github.com/llcat11/PenumbraCleaner-cn",
     "DownloadLinkInstall": "https://raw.githubusercontent.com/llcat11/DalamudPlugins/main/plugins/ThoseDamnMods/latest.zip",
     "DownloadLinkUpdate": "https://raw.githubusercontent.com/llcat11/DalamudPlugins/main/plugins/ThoseDamnMods/latest.zip",
