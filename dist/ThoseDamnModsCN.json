@@ -1,7 +1,7 @@
 {
   "Author": "rico（llcat11 汉化）",
   "Name": "Those Damn Mods（汉化）",
-  "InternalName": "ThoseDamnMods",
+  "InternalName": "ThoseDamnModsCN",
   "AssemblyVersion": "0.3.0.0",
   "Description": "为已经超出 Penumbra 自带窗口承载能力的模组库提供管理能力。\n\n- 列出每个模组的作者、版本、类型、大小以及被哪些收藏集使用\n- 提供按优先级排序的清理队列，并给出每条理由和可信程度\n- 查找重复项：逐字节相同的重复导入、被新版本取代的旧版本，以及已被覆盖的关闭副本\n- 查找模组文件夹中从未被任何选项加载的文件\n- 检查 Glamourer 幻化设计中的模组是否会真正启用\n- 按作者、导入日期、类型或收藏集整理模组，并支持预览与一键恢复\n- 清理只关闭并归档，不会删除；删除需先备份并二次确认\n- 可选：使用本机本地大模型生成标签；支持导出 Markdown / CSV 报告\n\n需要 Penumbra，Glamourer 为可选。",
   "ApplicableVersion": "any",

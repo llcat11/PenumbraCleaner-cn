@@ -2,9 +2,9 @@
 
   <PropertyGroup>
     <Version>0.3.0.0</Version>
-    <AssemblyName>ThoseDamnMods</AssemblyName>
+    <AssemblyName>ThoseDamnModsCN</AssemblyName>
     <RootNamespace>ThoseDamnMods</RootNamespace>
-    <Authors>rico</Authors>
+    <Authors>rico（llcat11 汉化）</Authors>
     <Company />
     <Description>找出没有任何收藏集使用的 Penumbra 模组和重复模组，并把其余模组归档整理。</Description>
     <PluginPunchline>八百个模组，你只用四十个。</PluginPunchline>
