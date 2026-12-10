@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Dalamud.Configuration;
 using Newtonsoft.Json;
 using ThoseDamnMods.Models;
@@ -19,6 +20,19 @@ namespace ThoseDamnMods.Services;
 public class Configuration : IPluginConfiguration
 {
     public const int CurrentVersion = 1;
+
+    /// <summary>
+    /// 原版插件的内部名称。汉化版使用独立内部名称安装，但配置与数据目录仍沿用这个名称，
+    /// 以便与原版共用同一份设置。
+    /// </summary>
+    public const string SharedInternalName = "ThoseDamnMods";
+
+    /// <summary>原版的 pluginConfigs 数据目录（缓存、快照、报告所在位置）。</summary>
+    public static string SharedDirectory =>
+        Path.Combine(Svc.PluginInterface.ConfigDirectory.Parent?.FullName ?? "", SharedInternalName);
+
+    /// <summary>原版的 Dalamud 配置文件路径（pluginConfigs\ThoseDamnMods.json）。</summary>
+    public static string SharedConfigPath => SharedDirectory + ".json";
 
     private const int DebounceMs = 800;
 
@@ -248,6 +262,32 @@ public class Configuration : IPluginConfiguration
 
     // ---------------------------------------------------------------- persistence
 
+    /// <summary>
+    /// 读取配置：优先使用原版共享的配置文件；若不存在，则回退到 Dalamud 按本插件内部名称保存的文件。
+    /// </summary>
+    public static Configuration Load()
+    {
+        try
+        {
+            var shared = SharedConfigPath;
+            if (File.Exists(shared))
+            {
+                var text = File.ReadAllText(shared);
+                if (!string.IsNullOrWhiteSpace(text))
+                {
+                    var loaded = JsonConvert.DeserializeObject<Configuration>(text);
+                    if (loaded is not null) return loaded;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Svc.Log.Warning(ex, "TDMD: 无法读取共用配置，将使用本插件自己的配置。");
+        }
+
+        return Svc.PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+    }
+
     public void MarkDirty()
     {
         dirty = true;
@@ -269,13 +309,25 @@ public class Configuration : IPluginConfiguration
 
         try
         {
-            Svc.PluginInterface.SavePluginConfig(this);
+            WriteShared();
         }
         catch (Exception ex)
         {
             Svc.Log.Error(ex, "TDMD: 保存配置失败。");
             dirty = true; // retry on the next tick rather than losing the change
         }
+    }
+
+    /// <summary>把配置写回原版共享路径，写入采用临时文件加替换，避免中途损坏。</summary>
+    private void WriteShared()
+    {
+        var target = SharedConfigPath;
+        var parent = Path.GetDirectoryName(target);
+        if (!string.IsNullOrEmpty(parent)) Directory.CreateDirectory(parent);
+
+        var tmp = target + ".tmp";
+        File.WriteAllText(tmp, JsonConvert.SerializeObject(this, Formatting.Indented));
+        File.Move(tmp, target, true);
     }
 
     public void Migrate()

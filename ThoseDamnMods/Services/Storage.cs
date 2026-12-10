@@ -19,7 +19,7 @@ public static class Storage
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
-    public static string Dir => Svc.PluginInterface.ConfigDirectory.FullName;
+    public static string Dir => Configuration.SharedDirectory;
 
     public static string PathFor(string relative) => Path.Combine(Dir, relative);
 

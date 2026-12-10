@@ -47,7 +47,7 @@ public sealed class Plugin : IDalamudPlugin
     {
         pluginInterface.Create<Svc>();
 
-        Config = Svc.PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        Config = Configuration.Load();
         Config.Migrate();
 
         paths = new PenumbraPaths();

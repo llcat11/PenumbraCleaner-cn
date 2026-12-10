@@ -710,7 +710,7 @@ public sealed class UnusedTab
     private static string BackupFolder() =>
         Plugin.Config.BackupDirectory.Length > 0
             ? Plugin.Config.BackupDirectory
-            : System.IO.Path.Combine(Svc.PluginInterface.ConfigDirectory.FullName, "backups");
+            : System.IO.Path.Combine(Storage.Dir, "backups");
 
     // ------------------------------------------------------------------ the preview
 
